@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>PoolProof.Benchmarks.PoolCapacityBench-20260731-172457</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.20348.5139)
+Intel Xeon W-2255 CPU 3.70GHz, 1 CPU, 20 logical and 10 physical cores
+.NET SDK 11.0.100-preview.6.26359.118
+  [Host]    : .NET 10.0.1 (10.0.1, 10.0.125.57005), X64 RyuJIT x86-64-v4
+  .NET 10.0 : .NET 10.0.1 (10.0.1, 10.0.125.57005), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Count</th><th>Size</th><th>Mean   </th><th>Error  </th><th>StdDev </th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>RentMany</td><td>1</td><td>1024</td><td>16.04 ns</td><td>0.210 ns</td><td>0.187 ns</td><td>-</td>
+</tr><tr><td>RentMany</td><td>1</td><td>81920</td><td>13.31 ns</td><td>0.155 ns</td><td>0.130 ns</td><td>-</td>
+</tr><tr><td>RentMany</td><td>8</td><td>1024</td><td>509.79 ns</td><td>8.699 ns</td><td>8.137 ns</td><td>-</td>
+</tr><tr><td>RentMany</td><td>8</td><td>81920</td><td>511.28 ns</td><td>8.034 ns</td><td>8.250 ns</td><td>-</td>
+</tr><tr><td>RentMany</td><td>64</td><td>1024</td><td>5,273.98 ns</td><td>50.144 ns</td><td>44.452 ns</td><td>-</td>
+</tr><tr><td>RentMany</td><td>64</td><td>81920</td><td>5,271.48 ns</td><td>63.280 ns</td><td>56.096 ns</td><td>1 B</td>
+</tr><tr><td>RentMany</td><td>512</td><td>1024</td><td>152,462.93 ns</td><td>2,529.793 ns</td><td>2,811.859 ns</td><td>-</td>
+</tr><tr><td>RentMany</td><td>512</td><td>81920</td><td>153,604.66 ns</td><td>2,631.722 ns</td><td>2,461.715 ns</td><td>32 B</td>
+</tr><tr><td>RentMany</td><td>1024</td><td>1024</td><td>529,858.18 ns</td><td>9,744.517 ns</td><td>9,115.027 ns</td><td>401385 B</td>
+</tr><tr><td>RentMany</td><td>1024</td><td>81920</td><td>740,777.25 ns</td><td>14,770.694 ns</td><td>31,795.479 ns</td><td>50209383 B</td>
+</tr></tbody></table>
+</body>
+</html>

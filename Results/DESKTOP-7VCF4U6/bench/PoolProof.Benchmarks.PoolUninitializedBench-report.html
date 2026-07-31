@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>PoolProof.Benchmarks.PoolUninitializedBench-20260731-172119</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.6466/22H2/2022Update)
+Intel Core i9-10900KF CPU 3.70GHz, 1 CPU, 20 logical and 10 physical cores
+.NET SDK 11.0.100-preview.5.26302.115
+  [Host]    : .NET 10.0.10 (10.0.10, 10.0.1026.32716), X64 RyuJIT x86-64-v3
+  .NET 10.0 : .NET 10.0.10 (10.0.10, 10.0.1026.32716), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method </th><th>Size</th><th>Mean   </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>New</td><td>4096</td><td>123.443 ns</td><td>1.8736 ns</td><td>1.6609 ns</td><td>1.00</td><td>0.02</td><td>4120 B</td><td>1.00</td>
+</tr><tr><td>Uninitialized</td><td>4096</td><td>70.637 ns</td><td>0.2631 ns</td><td>0.2197 ns</td><td>0.57</td><td>0.01</td><td>4120 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>4096</td><td>8.075 ns</td><td>0.0481 ns</td><td>0.0450 ns</td><td>0.07</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr><tr><td>New</td><td>16384</td><td>446.603 ns</td><td>7.9744 ns</td><td>7.0691 ns</td><td>1.00</td><td>0.02</td><td>16408 B</td><td>1.00</td>
+</tr><tr><td>Uninitialized</td><td>16384</td><td>83.098 ns</td><td>0.2476 ns</td><td>0.2316 ns</td><td>0.19</td><td>0.00</td><td>16408 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>16384</td><td>8.917 ns</td><td>0.0223 ns</td><td>0.0209 ns</td><td>0.02</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr><tr><td>New</td><td>81920</td><td>1,834.958 ns</td><td>24.5308 ns</td><td>20.4843 ns</td><td>1.000</td><td>0.02</td><td>81944 B</td><td>1.00</td>
+</tr><tr><td>Uninitialized</td><td>81920</td><td>201.744 ns</td><td>0.9824 ns</td><td>0.9189 ns</td><td>0.110</td><td>0.00</td><td>81944 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>81920</td><td>8.039 ns</td><td>0.0264 ns</td><td>0.0247 ns</td><td>0.004</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr><tr><td>New</td><td>1048576</td><td>27,692.274 ns</td><td>104.0516 ns</td><td>97.3299 ns</td><td>1.000</td><td>0.00</td><td>1048711 B</td><td>1.00</td>
+</tr><tr><td>Uninitialized</td><td>1048576</td><td>26,888.647 ns</td><td>69.7190 ns</td><td>61.8041 ns</td><td>0.971</td><td>0.00</td><td>1048710 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>1048576</td><td>8.046 ns</td><td>0.0305 ns</td><td>0.0286 ns</td><td>0.000</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr></tbody></table>
+</body>
+</html>

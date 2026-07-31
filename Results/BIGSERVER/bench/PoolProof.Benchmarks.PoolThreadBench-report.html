@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>PoolProof.Benchmarks.PoolThreadBench-20260731-171322</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.20348.5386)
+Intel Xeon Silver 4314 CPU 2.40GHz, 2 CPU, 64 logical and 32 physical cores
+.NET SDK 11.0.100-preview.5.26302.115
+  [Host]    : .NET 10.0.1 (10.0.1, 10.0.125.57005), X64 RyuJIT x86-64-v4
+  .NET 10.0 : .NET 10.0.1 (10.0.1, 10.0.125.57005), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Size</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>SameThread</td><td>1024</td><td>844.9 ns</td><td>14.27 ns</td><td>13.35 ns</td><td>1.00</td><td>0.02</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>CrossThread</td><td>1024</td><td>1,520.6 ns</td><td>29.85 ns</td><td>49.04 ns</td><td>1.80</td><td>0.06</td><td>152 B</td><td>2.38</td>
+</tr><tr><td>SameThread</td><td>81920</td><td>867.8 ns</td><td>16.94 ns</td><td>19.51 ns</td><td>1.00</td><td>0.03</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>CrossThread</td><td>81920</td><td>1,605.3 ns</td><td>31.43 ns</td><td>34.93 ns</td><td>1.85</td><td>0.06</td><td>152 B</td><td>2.38</td>
+</tr></tbody></table>
+</body>
+</html>

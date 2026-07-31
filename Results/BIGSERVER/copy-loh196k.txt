@@ -1,0 +1,9 @@
+Runtime: 10.0.1
+Server GC: False
+Logical processors: 64
+
+=== Stream.CopyTo: прирост кучи больших объектов и выделено байт ===
+Что копируем                                            Прирост        Выделено
+FileStream, CopyTo(dest)                                   0 КБ       140 688 Б
+
+Буфер по умолчанию 81 920 округляется до 131 072.

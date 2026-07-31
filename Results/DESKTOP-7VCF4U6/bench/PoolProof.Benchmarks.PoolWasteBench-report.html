@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>PoolProof.Benchmarks.PoolWasteBench-20260731-165231</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.6466/22H2/2022Update)
+Intel Core i9-10900KF CPU 3.70GHz, 1 CPU, 20 logical and 10 physical cores
+.NET SDK 11.0.100-preview.5.26302.115
+  [Host]    : .NET 10.0.10 (10.0.10, 10.0.1026.32716), X64 RyuJIT x86-64-v3
+  .NET 10.0 : .NET 10.0.10 (10.0.10, 10.0.1026.32716), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Profile</th><th>Mean </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>New</td><td>PowerOfTwo</td><td>529.71 ns</td><td>10.397 ns</td><td>10.212 ns</td><td>1.00</td><td>0.03</td><td>21784 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>PowerOfTwo</td><td>10.63 ns</td><td>0.054 ns</td><td>0.051 ns</td><td>0.02</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr><tr><td>New</td><td>JustOver</td><td>538.05 ns</td><td>8.274 ns</td><td>7.739 ns</td><td>1.00</td><td>0.02</td><td>21792 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>JustOver</td><td>10.93 ns</td><td>0.098 ns</td><td>0.092 ns</td><td>0.02</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr><tr><td>New</td><td>Network</td><td>152.51 ns</td><td>1.126 ns</td><td>0.998 ns</td><td>1.00</td><td>0.01</td><td>5064 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>Network</td><td>10.62 ns</td><td>0.037 ns</td><td>0.031 ns</td><td>0.07</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr><tr><td>New</td><td>StreamCopy</td><td>1,804.52 ns</td><td>6.120 ns</td><td>5.724 ns</td><td>1.000</td><td>0.00</td><td>81944 B</td><td>1.00</td>
+</tr><tr><td>Shared</td><td>StreamCopy</td><td>10.67 ns</td><td>0.049 ns</td><td>0.046 ns</td><td>0.006</td><td>0.00</td><td>-</td><td>0.00</td>
+</tr></tbody></table>
+</body>
+</html>
