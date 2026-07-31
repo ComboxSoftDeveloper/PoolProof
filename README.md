@@ -41,6 +41,10 @@ BenchmarkDotNet 0.15.8, Release. Всё на .NET 8, .NET 9 и .NET 10, на о�
 
 Полные отчёты в `Results`.
 
+![Прирост кучи больших объектов при удержании буферов](Results/Docs/chart_loh_hold.png)
+
+![Во сколько раз возврат с очисткой медленнее обычного](Results/Docs/chart_clear_ratio.png)
+
 ## Машины
 
 | № | CPU | Ядра/потоки | ОС | Процессоров |
@@ -172,7 +176,7 @@ Results/
 - [ArrayPool&lt;T&gt;.Return](https://learn.microsoft.com/dotnet/api/system.buffers.arraypool-1.return)
 - [ArrayPool.cs](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Buffers/ArrayPool.cs) — комментарий к `Return`
 - [Utilities.cs](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Buffers/Utilities.cs) — расчёт бакета
-- [TlsOverPerCoreLockedStacksArrayPool.cs](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Buffers/TlsOverPerCoreLockedStacksArrayPool.cs) — хранение по процессорам
+- [SharedArrayPool.cs](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Buffers/SharedArrayPool.cs) — хранение по процессорам
 - [Gen2GcCallback.cs](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Gen2GcCallback.cs) — как пул узнаёт о сборке
 - [Stream.cs](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/IO/Stream.cs) — размер буфера и аренда
 - [MemoryStream.cs](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/IO/MemoryStream.cs) — проверка `GetType` в `CopyTo`
